@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyify – Aerospace AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L3 9v13h18V9L12 2z" stroke="white" stroke-width="2"/>
+              <circle cx="12" cy="13" r="2.2" fill="white"/>
+              <path d="M9 21v-4.5h6v4.5" stroke="white" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="brand-name">Skyify</span>
+        </div>
+        <button class="new-chat-btn" id="newChatBtn" title="New conversation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="login-row">
+        <button class="google-login-btn" id="googleLoginBtn" type="button">
+          <span class="google-icon">G</span>
+          Login with Google
+        </button>
+      </div>
+      <div class="email-login-row">
+        <input type="email" id="userEmailInput" placeholder="Or enter email to save memory" autocomplete="username" />
+        <button class="login-btn" id="loginBtn">Login</button>
+      </div>
+      <div class="login-status" id="loginStatus" style="display:none">
+        Logged in as <strong id="userEmailLabel"></strong>
+        <button class="logout-btn" id="logoutBtn" title="Logout">Logout</button>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchHistory" placeholder="Search conversations..." autocomplete="off"/>
+      </div>
+
+      <div class="history-section">
+        <div class="history-label">CONVERSATIONS</div>
+        <div class="history-list" id="historyList"></div>
+        <div class="history-empty" id="historyEmpty">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+          <span>No conversations yet</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="statusPill">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusLabel">Connecting...</span>
+        </div>
+        <button class="clear-all-btn" id="clearAllBtn" title="Clear all history">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/>
+          </svg>
+          Clear all
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <button class="topbar-btn sidebar-toggle" id="sidebarToggle">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <span class="topbar-title" id="topbarTitle">Aerospace Assistant</span>
+        <button class="topbar-btn" id="topNewChat" title="New chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="chat-main" id="chatMain">
+
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-visual">
+            <div class="glow-rings">
+              <div class="gr gr1"></div>
+              <div class="gr gr2"></div>
+              <div class="gr gr3"></div>
+            </div>
+            <div class="welcome-logo">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L3 9v13h18V9L12 2z" stroke="white" stroke-width="1.8"/>
+                <circle cx="12" cy="13" r="2.5" fill="white"/>
+                <path d="M9 21v-5h6v5" stroke="white" stroke-width="1.8"/>
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="welcome-heading">How can I help you explore aerospace?</h1>
+          <p class="welcome-desc">
+            Ask about UAVs, aerodynamics, propulsion, CFD, structures, flight mechanics,
+            aircraft design, orbital mechanics, or solve aerospace problems step by step.
+          </p>
+
+          <div class="suggestions">
+            <button class="sug-card" data-q="What are the main components of a UAV system?">
+              <span class="sug-emoji">🚁</span>
+              <div class="sug-text">
+                <strong>UAV Components</strong>
+                <small>Frames, motors & flight controllers</small>
+              </div>
+            </button>
+
+            <button class="sug-card" data-q="Explain lift and drag in simple terms">
+              <span class="sug-emoji">🌬️</span>
+              <div class="sug-text">
+                <strong>Aerodynamics</strong>
+                <small>Lift, drag and airflow</small>
+              </div>
+            </button>
+
+            <button class="sug-card" data-q="How does rocket and jet propulsion work?">
+              <span class="sug-emoji">🚀</span>
+              <div class="sug-text">
+                <strong>Propulsion</strong>
+                <small>Rockets, jets & thrust</small>
+              </div>
+            </button>
+
+            <button class="sug-card" data-q="Explain the difference between structured mesh and unstructured mesh in CFD">
+              <span class="sug-emoji">🌊</span>
+              <div class="sug-text">
+                <strong>CFD Mode</strong>
+                <small>Mesh, solver & flow logic</small>
+              </div>
+            </button>
+
+            <button class="sug-card" data-q="Convert 250 m/s to km/h">
+              <span class="sug-emoji">📏</span>
+              <div class="sug-text">
+                <strong>Unit Converter</strong>
+                <small>Fast engineering conversions</small>
+              </div>
+            </button>
+
+            <button class="sug-card" data-q="Write a 10-mark exam answer on lift and drag in aerodynamics">
+              <span class="sug-emoji">📝</span>
+              <div class="sug-text">
+                <strong>Exam Mode</strong>
+                <small>Structured technical answers</small>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages-wrap" id="messagesWrap" style="display:none">
+          <div class="messages-inner" id="messages"></div>
+
+          <div class="typing-row" id="typingIndicator" style="display:none">
+            <div class="ai-avatar-sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L3 9v13h18V9L12 2z" stroke="white" stroke-width="2.2"/>
+                <circle cx="12" cy="13" r="2" fill="white"/>
+              </svg>
+            </div>
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+      </main>
+
+      <footer class="input-footer">
+        <div class="attachment-preview" id="attachmentPreview" style="display:none"></div>
+
+        <div class="mode-bar" id="modeBar">
+          <button class="mode-btn active" data-mode="learn" id="modeLearn">🎓 Learn Mode</button>
+          <button class="mode-btn" data-mode="solve" id="modeSolve">🧮 Solve Mode</button>
+          <button class="mode-btn" data-mode="exam" id="modeExam">📝 Exam Mode</button>
+          <button class="mode-btn" data-mode="cfd" id="modeCFD">🌊 CFD Mode</button>
+          <button class="mode-btn" data-mode="units" id="modeUnits">📏 Unit Converter</button>
+        </div>
+
+        <div class="input-box" id="inputBox">
+          <input type="file" id="fileInput" hidden accept=".txt,.md,.csv,.json,.pdf,.docx" />
+
+          <button class="attach-btn" id="attachBtn" title="Attach file">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M21.44 11.05 12.25 20.24a6 6 0 1 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 1 1-2.83-2.83l8.49-8.48"/>
+            </svg>
+          </button>
+
+          <textarea id="userInput" placeholder="Ask to learn an aerospace concept..." rows="1" maxlength="2000"></textarea>
+
+          <button class="send-btn" id="sendBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+              <line x1="12" y1="19" x2="12" y2="5"/>
+              <polyline points="5 12 12 5 19 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="input-note">
+          Skyify remembers the current chat and can use attached TXT, MD, CSV, JSON, PDF, and DOCX files up to 2 MB.
+        </p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
